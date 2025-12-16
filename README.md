@@ -9,6 +9,7 @@
 <img width="1791" height="499" alt="image" src="https://github.com/user-attachments/assets/ab468ea8-974d-4a60-a069-3e1c50306827" />
 <img width="1480" height="416" alt="image" src="https://github.com/user-attachments/assets/ceb714db-504e-448d-8306-69aa931f8619" />
 CONCLUSION
+
 1. Verrou DB en multi-instances :
 Sans le verrou pessimiste (PESSIMISTIC_WRITE), plusieurs instances peuvent lire simultanément le même stock (ex: stock=1), décrémenter chacune localement, puis écrire leurs modifications en parallèle, causant un stock négatif ou des doubles emprunts. Le verrou MySQL force la sérialisation des transactions : une seule instance à la fois peut lire, modifier et sauvegarder le stock, garantissant l'intégrité des données et évitant les conditions de concurrence (race conditions).
 2. Circuit Breaker et Fallback :
